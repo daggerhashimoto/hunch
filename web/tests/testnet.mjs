@@ -89,7 +89,7 @@ for (const mobile of [true, false]) {
     await c.click("How it works");
     await c.click("Verify reserves");
     await c.snap("reserves");
-    await c.click("Hunch Testnet home");
+    await c.click("Hunch home");
     await c.click("Connect");
     if (transact) await walletRoundTrip(c, !mobile);
     else assert.equal(c.transactions.length, 0);

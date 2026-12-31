@@ -128,7 +128,7 @@ export default function Intro({ homeLogo, onFinish, children }) {
     <dialog
       className="intro"
       ref={dialog}
-      aria-label="Hunch predictions on Stellar Testnet"
+      aria-label="Hunch predictions on Stellar"
       aria-describedby="intro-copy"
       onCancel={(event) => {
         event.preventDefault();
@@ -149,7 +149,7 @@ export default function Intro({ homeLogo, onFinish, children }) {
         </div>
       </div>
       <div className="intro-controls" ref={controls}>
-        <span>Stellar Testnet</span>
+        <span>Predictions on Stellar</span>
         <button aria-label="Skip intro" onClick={() => (skip.current = true)}>
           Skip
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

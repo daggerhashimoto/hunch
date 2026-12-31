@@ -145,7 +145,7 @@ export default function App() {
   }, [session, page, error, notice]);
   useEffect(() => {
     const prefix = page === "home" ? "" : page[0].toUpperCase() + page.slice(1) + " · ";
-    document.title = prefix + "Hunch · Stellar Testnet";
+    document.title = prefix + "Hunch · Predictions on Stellar";
     window.scrollTo(0, 0);
     if (!intro) main.current?.focus({ preventScroll: true });
   }, [page, intro]);
@@ -251,9 +251,9 @@ export default function App() {
         )}
         <div className="app" inert={intro} aria-hidden={intro || undefined}>
           <header inert={!!busy}>
-            <button className="logo" aria-label="Hunch Testnet home" onClick={() => go("home")}>
+            <button className="logo" aria-label="Hunch home" onClick={() => go("home")}>
               <Wordmark logoRef={homeLogo} />
-              <small>Testnet</small>
+              <small>Stellar</small>
             </button>
             <div className="actions">
               <a className="docs-link" href="/docs/" target="_blank" rel="noopener noreferrer">

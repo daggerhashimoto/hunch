@@ -1,5 +1,6 @@
 <h1>Network &amp; contracts</h1>
-<p class="lead">Hunch runs on Stellar Testnet. These are the contracts the app uses to hold deposits, settle rounds and trade tickets. Select a name to view it on Stellar Expert.</p>
+<p class="lead">These Stellar contracts hold deposits, settle rounds and trade tickets. Select a name to view it on Stellar Expert.</p>
+<p>Read the <a href="/docs/technical-overview/">technical overview</a> for the vault accounting, settlement rules, passkey authorization and contract build instructions.</p>
 
 <h2 id="hunch">Hunch contracts</h2>
 <p>The vault tracks deposits, picks and prizes. The resolver records outcomes. The ticket exchange handles listings, transfers and escrowed bids.</p>
@@ -10,7 +11,7 @@
 </div>
 
 <h2 id="services">Assets and price feeds</h2>
-<p>The vault supplies test USDC to Blend. Price markets read the USD price for their asset from Reflector. Check the full token address when comparing balances on Testnet.</p>
+<p>The vault supplies test USDC to Blend. Price markets read the USD price for their asset from Reflector. Check the full token address when comparing balances.</p>
 <div class="contracts">
   <div data-contract="usdc">Test USDC</div>
   <div data-contract="blendPool">Blend V2 pool</div>
@@ -18,13 +19,15 @@
 </div>
 
 <h2 id="verify">Trace a result</h2>
+<p>You can follow the first BTC round without connecting a wallet. Open <a href="/">Hunch</a>, select <strong>Search markets</strong> and enter <code>#1</code>. Open the resolved round to see the amounts on each side.</p>
 <ol>
-  <li>Find the round in <strong>Markets → Resolved</strong>. Note the market number, target and result.</li>
-  <li>For a recent action, follow <strong>View transaction</strong> on its confirmation or open the relevant entry under <strong>Leaderboard → Recent activity</strong>.</li>
-  <li>In Stellar Expert, compare the contract address and operation with the round. Use <strong>Account → View wallet</strong> to check your own history.</li>
+  <li>Two tickets split the round. <a href="https://stellar.expert/explorer/testnet/tx/4338ed3dda6ae9b840fa40f783899a920b67f8eab9d961b8c03227510d77c73e" target="_blank" rel="noopener noreferrer">Alice assigned 120 USDC to Yes</a> and <a href="https://stellar.expert/explorer/testnet/tx/a579a68ad40068940014523777c9e8f1a5a860bdd2f8a77665455517a0ddaf06" target="_blank" rel="noopener noreferrer">Bob assigned 80 USDC to No</a>. Neither pick moved USDC out of the vault.</li>
+  <li><a href="https://stellar.expert/explorer/testnet/tx/435494bd9e64f4496d31c1d51ddaa04997c2f601c226cb9d27b4a2165ef2e861" target="_blank" rel="noopener noreferrer">The resolver recorded No</a>. Blend sent 0.0032314 USDC to the vault for the winning side.</li>
+  <li>Bob held the only winning ticket. His <a href="https://stellar.expert/explorer/testnet/tx/53f909a0506f3ca63cb24a51ec01426ec18bf741f56e0aac5f8d59eafd3d2b9d" target="_blank" rel="noopener noreferrer">claim</a> supplied all 0.0032314 USDC back to Blend. <a href="https://stellar.expert/explorer/testnet/tx/d4f8e45a252edca557cc1644b0f2e9dfc23984b94dae031659ff2fc7e19b505d" target="_blank" rel="noopener noreferrer">Alice’s ticket</a> paid zero and her principal stayed the same.</li>
 </ol>
+<p>To follow another round, open <strong>Markets → Resolved</strong> and note its number. Find a recent action under <strong>Leaderboard → Recent activity</strong> or follow <strong>View transaction</strong> on your own confirmation.</p>
 
 <h2 id="data">Read market data</h2>
-<p><a href="/api/state" target="_blank" rel="noopener noreferrer"><code>GET /api/state</code></a> returns the current public snapshot. The <code>network</code> field should read <code>testnet</code>. Compare <code>contracts</code> with the addresses above.</p>
+<p>The demo runs on Stellar Testnet. Open <a href="/api/state" target="_blank" rel="noopener noreferrer"><code>GET /api/state</code></a> to check the <code>network</code> field and compare <code>contracts</code> with the addresses above.</p>
 <p>Find a round by <code>markets[].id</code>. The cutoff and expiry fields, <code>cutoffTs</code> and <code>expiryTs</code>, use Unix seconds. The snapshot’s <code>updatedAt</code> uses milliseconds. A round can still say <code>Open</code> in the data after its cutoff. The app shows it under <strong>Settling</strong> until a result arrives.</p>
 <p>The app listens for server-sent events at <code>GET /api/stream</code>. An event with <code>type</code> equal to <code>state</code> carries a fresh snapshot in <code>state</code>.</p>

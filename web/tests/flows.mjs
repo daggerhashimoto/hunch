@@ -324,7 +324,7 @@ async function suite(browser, origin, width, height) {
   try {
     const started = Date.now();
     await p.goto(origin);
-    const intro = p.getByRole("dialog", { name: "Hunch predictions on Stellar Testnet" });
+    const intro = p.getByRole("dialog", { name: "Hunch predictions on Stellar" });
     await intro.waitFor();
     assert.deepEqual((await intro.locator("#intro-copy").innerText()).split("\n"), [
       "A lossless prediction market",
@@ -357,9 +357,9 @@ async function suite(browser, origin, width, height) {
     if (width === 1366) assert(Date.now() - started >= 5800, "Intro ended before the reading interval");
     await p.waitForFunction(() => document.activeElement === document.querySelector("main"));
     await wait("Review pick");
-    assert.equal(await p.title(), "Hunch · Stellar Testnet");
+    assert.equal(await p.title(), "Hunch · Predictions on Stellar");
     assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://hunch.today/");
-    await button("Hunch Testnet home").waitFor();
+    await button("Hunch home").waitFor();
     await snap("home");
     await button(/^Prize pool · 1.6 USDC/).waitFor();
     await button(/Market details · BTC now \$99,840.00/).waitFor();
@@ -424,8 +424,8 @@ async function suite(browser, origin, width, height) {
     await click("Copy caption");
     await wait("Caption copied");
     const caption = await p.evaluate(() => window.copied);
-    assert(caption.startsWith("I picked BTC at least $100,000\n50 USDC · "));
-    assert(caption.endsWith(" UTC\nHunch · Stellar Testnet · https://hunch.today/"));
+    assert(caption.startsWith("I picked BTC at least $100,000\n50 test USDC · "));
+    assert(caption.endsWith(" UTC\nHunch · Predictions on Stellar · https://hunch.today/"));
     await dismiss();
     await click("My picks", p.locator("main"));
     await snap("picks");
@@ -450,7 +450,7 @@ async function suite(browser, origin, width, height) {
     const eventCaption = await p.evaluate(() => window.copied);
     assert.equal(
       eventCaption,
-      "I picked Yes · Will Madrid win the final?\n" + ticket.powerUsdc + " USDC\nHunch · Stellar Testnet · https://hunch.today/",
+      "I picked Yes · Will Madrid win the final?\n" + ticket.powerUsdc + " test USDC\nHunch · Predictions on Stellar · https://hunch.today/",
     );
     await dismiss();
     await click("My picks", p.locator("main"));
@@ -711,7 +711,7 @@ async function suite(browser, origin, width, height) {
     await Promise.all([walletResponse(200), click("Retry")]);
     await wait("Vault allocation");
     await update({ ...data, markets: [] });
-    await click("Hunch Testnet home");
+    await click("Hunch home");
     await wait("No market selected.");
     marketUnavailable = true;
     await p.reload();

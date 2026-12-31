@@ -52,7 +52,7 @@ function social() {
     ${stripes(632, 630, 10, 10, mint)}
     <g transform="translate(654 -177) scale(8.4)">${path(arch + eye, mint)}</g>
     <g transform="translate(78 203) scale(1.05)">${path(arch + eye, mint)}${path(letters, paper)}</g>
-    <text x="80" y="369" fill="${paper}" font-size="34" font-weight="540">Predictions on Stellar Testnet</text>
+    <text x="78" y="374" fill="${paper}" font-size="45" font-weight="540">Predictions on Stellar</text>
     <text x="80" y="560" fill="${mint}" font-size="32" font-weight="640">${domain}</text>`);
 }
 

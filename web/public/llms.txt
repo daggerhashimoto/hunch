@@ -1,0 +1,25 @@
+# Hunch
+
+> Hunch is a prediction market on Stellar. A Soroban vault supplies USDC deposits to Blend V2. Winning tickets share the pooled interest. A wrong prediction earns no prize and leaves the original deposit unchanged.
+
+The hackathon demo uses test USDC with no cash value and includes seeded deposits. Withdrawals depend on Blend liquidity. Ticket purchases and event resolution bonds can lose value.
+
+All markets share one prize pool. The counter estimates interest between balance updates. The next round that settles with winning tickets receives the available interest. Each winner's share depends on the amount assigned and the seconds remaining before the pick cutoff.
+
+## Project and implementation
+
+- [Hunch app](https://hunch.today/)
+- [Technical overview, Soroban contracts and a worked BTC settlement](https://hunch.today/docs/technical-overview/)
+- [Contract addresses and public ledger records](https://hunch.today/docs/contracts/)
+
+## Using Hunch
+
+- [How Hunch works and what lossless means](https://hunch.today/docs/)
+- [First prediction](https://hunch.today/docs/first-pick/)
+- [Passkeys, guest wallets and Freighter](https://hunch.today/docs/wallets/)
+- [Open, settling and resolved markets](https://hunch.today/docs/markets/)
+- [Prize calculation and time weighting](https://hunch.today/docs/prize-pool/)
+- [Reflector price resolution, event disputes and claims](https://hunch.today/docs/settlement/)
+- [Vault balances, withdrawals and reserves](https://hunch.today/docs/vault/)
+- [Ticket ownership, listings and escrowed bids](https://hunch.today/docs/exchange/)
+- [Frequently asked questions](https://hunch.today/docs/faq/)

@@ -104,7 +104,7 @@ export function Guide() {
       <h1>How picks work</h1>
       <h3>Deposit test USDC</h3>
       <p>
-        Hunch supplies deposits to Blend on Stellar Testnet. The interest funds a shared prize. Test
+        Hunch supplies deposits to Blend on Stellar. The interest funds a shared prize. Test
         tokens have no cash value.
       </p>
       <h3>Choose a side</h3>

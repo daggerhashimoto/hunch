@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hunch · Predictions on Stellar — Technical overview</title>
+<meta name="description" content="Follow one BTC prediction from USDC deposit to payout. Inspect Hunch’s Soroban contracts, Blend V2 accounting, Reflector settlement and passkey authorization.">
+<link rel="canonical" href="https://hunch.today/docs/technical-overview/">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hunch · Predictions on Stellar">
+<meta property="og:description" content="Inspect the Soroban contracts and follow a BTC prediction from USDC deposit to payout.">
+<meta property="og:url" content="https://hunch.today/docs/technical-overview/">
+<meta property="og:image" content="https://hunch.today/hunch-social.png">
+<meta property="og:image:alt" content="Hunch · Predictions on Stellar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0d0e;--ink:#fafafa;--muted:#adb3b1;--accent:#9cfaba;--line:#2b2e2f;--surface:#161819}
+body{background:var(--bg);font:16px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;color:#d6dad9;letter-spacing:-.012em}
+.wrap{width:min(1140px,94%);margin:auto;display:grid;grid-template-columns:222px minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+main{padding:36px 0 72px;min-width:0}
+aside{align-self:start;position:sticky;top:0;padding-top:48px;max-height:100vh;overflow:auto}
+.title{font-size:13px;color:var(--ink);font-weight:640;letter-spacing:0}
+.badge{display:block;width:99px;margin-bottom:8px}
+nav{margin:26px 0 24px;border-block:1px solid var(--line);padding-block:18px}
+nav a{display:flex;align-items:baseline;gap:13px;color:#d1d4d3;padding:8px 0;font-size:14px;line-height:1.4;text-decoration:none}
+nav small{font:12px monospace;color:var(--accent)}
+aside p,footer{color:var(--muted);font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#508f66}
+a:hover,a:focus-visible{color:var(--ink);text-decoration-color:currentColor}
+h1,h2,h3,h4,strong{color:var(--ink)}
+h1{margin:0;line-height:0}img{display:block;width:100%;height:auto}
+h2,h3{line-height:1.22;letter-spacing:-.035em;scroll-margin-top:24px}
+h2{margin:46px 0 16px;padding-top:32px;border-top:1px solid var(--line);font-size:clamp(25px,3vw,35px)}
+h3{font-size:22px;margin:30px 0 10px}h4{margin:0;font-size:15px}
+p{margin:0 0 16px}li{padding-left:4px;margin:9px 0}li::marker{color:var(--accent)}
+ul,ol{padding-left:24px}
+.quick{margin:20px auto 28px;font-size:15px;color:var(--muted);word-spacing:.08em}
+.quick a{font-weight:560;white-space:nowrap}
+.quick+p{font-size:20px;line-height:1.55;letter-spacing:-.024em}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,36%);gap:5%;align-items:center;margin:22px 0}
+figure{margin:0;scroll-margin-top:18px}figure img{border-radius:5% / 3.75%}
+code,pre{font: .865em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:0}
+code{background:#202324;padding:.15em .31em;border-radius:4px;overflow-wrap:anywhere}
+pre,.scroll{overflow:auto;margin:20px 0 26px}
+pre,#wasm-hashes{background:var(--surface);padding:18px 22px;border-left:2px solid var(--accent)}
+pre code{color:#dcf4e2;background:none;font-size:inherit;padding:0}
+#wasm-hashes{margin:20px 0 32px;scroll-margin-top:20px}
+dl{margin:0}dt{font-size:13px;margin-top:10px;color:var(--muted)}dd{margin:0}dd code{font-size:13px;background:none;padding:0}
+table{border-collapse:collapse;text-align:left;font-size:15px;line-height:1.48;width:100%}td,th{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)}
+td:first-child,th:first-child{white-space:nowrap}td a code{white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
+@media(max-width:900px){.wrap{display:block;width:min(92%,735px)}aside{display:none}main{padding-top:18px}}
+@media(max-width:620px){.wrap{width:calc(100% - 36px)}.quick{font-size:14px;margin:14px 0 20px;line-height:1.95}.quick+p{font-size:18px}main{padding-top:0}h1{margin-inline:-18px}h2{margin:30px 0 14px;padding-top:24px}.case{display:block}figure{width:min(100%,348px);margin:15px auto}table,tbody,td,tr{display:block;width:100%}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}table{font-size:15px;border-top:1px solid var(--line)}tr{padding:15px 0;border-bottom:1px solid var(--line)}td{padding:2px 0;border:0;white-space:normal!important;text-align:left!important}td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);margin-top:5px}td:first-child{font-weight:700}td:first-child:before,.scroll:first-of-type td:before{display:none}.case+.scroll td::before{display:none}.case+.scroll td:first-child{float:right;width:auto;font-size:12px;color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}.case+.scroll td:first-child:after{content:' UTC'}.case+.scroll td:nth-child(2){padding-right:85px}.case+.scroll td a{font-weight:550}.case+.scroll td:last-child{clear:both}pre{padding:14px;font-size:12.5px}}
+@media print{body{background:white;color:#222;font-size:11pt}aside{display:none}.wrap{display:block;width:100%}main{padding:0}h1 img{width:75%}a,h1,h2,h3,h4,strong,li::marker,pre code,footer,dt,.quick,th{color:#111}pre,#wasm-hashes,code,th{background:#f4f4f4;border-color:#bbb}.scroll,pre{overflow:visible}pre{white-space:pre-wrap}pre,.case,tr,figure,#wasm-hashes{break-inside:avoid}table{min-width:0;font-size:10pt}h2,h3,h4{break-after:avoid}h2{font-size:19pt}td,th{padding:7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+<a href="/"><img class="badge" src="/hunch.svg" alt="Hunch"></a><div class="title">Technical overview</div><nav aria-label="Contents">
+<a href="#follow-one-market-from-deposit-to-payout"><small>01</small>BTC market #1</a>
+<a href="#four-soroban-contracts"><small>02</small>Soroban contracts</a>
+<a href="#how-the-vault-accounts-for-funds"><small>03</small>Vault accounting</a>
+<a href="#resolution-rules-and-authority"><small>04</small>Resolution rules</a>
+<a href="#why-tickets-can-trade-independently"><small>05</small>Ticket exchange</a>
+<a href="#wallets-and-transaction-flow"><small>06</small>Wallets and fees</a>
+<a href="#what-runs-off-chain"><small>07</small>Off-chain services</a>
+<a href="#build-from-source"><small>08</small>Build from source</a></nav>
+<p>Source links require access to the <a href="https://github.com/kimbotai1337/hunch">private repository</a>.</p></aside>
+<main>
+<h1><a href="/"><img src="/hunch-social.png" alt="Hunch · Predictions on Stellar" /></a></h1>
+<p class="quick"><a href="/">Open Hunch</a> · <a href="/docs/prize-pool/#calculator">Try the prize calculator</a> · <a href="/docs/contracts/">Inspect the contracts</a> · <a href="#build-from-source">Build from source</a></p>
+<p><strong>Hunch is a lossless prediction market on Stellar.</strong> Depositors pool the interest their USDC earns in Blend V2. Each pick reserves a portion of a deposit and creates a ticket. Correct tickets share the interest. A wrong pick earns zero and leaves the depositor’s principal unchanged.</p>
+<p>Depositors give up individual interest for a chance to win the pool. Withdrawals depend on contract availability and Blend liquidity. Buying a ticket or posting a resolution bond puts those funds at risk.</p>
+<p>The <a href="/docs/contracts/#data">hackathon demo</a> uses test USDC with no cash value. Its deposit totals include <a href="https://github.com/kimbotai1337/hunch/blob/main/scripts/seed-whale-tvl.mjs">seeded funds</a>.</p>
+<h2 id="follow-one-market-from-deposit-to-payout">Follow one market from deposit to payout</h2>
+<div class="case"><div><p>In <a href="/">Hunch</a>, select the <strong>search icon</strong>, enter <code>#1</code> and open the resolved BTC round. No wallet is required. A <a href="#market-capture">saved result</a> is available if the network history resets.</p>
+<p><strong>The No side held 40% of the assigned USDC and won the whole prize.</strong> The board shows how much each side assigned. The vault divides the prize using only the weights of winning tickets.</p>
+<p>The links below open the original Stellar records from December 30, 2026. All times are UTC.</p>
+</div><figure id="market-capture"><img alt="Hunch BTC market 1. No won, and the prize was 0.0032314 USDC." src="/docs/technical-overview/market-1.png"/></figure>
+</div><div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Stellar record</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Time">20:49</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/0e53cdb40551554c824a894ab3d27958f8987d6ee648d5e5cde49f5c6fb1d0a6">Alice deposits</a> · <a href="https://stellar.expert/explorer/testnet/tx/b992fa782b8f53fe6f355fb6fa8b5f6735d89425a06af23d27e416cce9bd6947">Bob deposits</a></td>
+<td data-label="What to inspect">Each sends 200 USDC to the vault. The vault supplies both deposits to Blend.</td>
+</tr>
+<tr>
+<td data-label="Time">20:50:37</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/8ffda5d8c9d5f3e7be757715ac967ca0d7014109d08e268aaf868badff6d1e55">Create BTC market</a></td>
+<td data-label="What to inspect">The target is about $48,245.56. Picks close at 21:02:33. The round expires at 21:05:33.</td>
+</tr>
+<tr>
+<td data-label="Time">20:51:02</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/4338ed3dda6ae9b840fa40f783899a920b67f8eab9d961b8c03227510d77c73e">Alice picks Yes</a></td>
+<td data-label="What to inspect">120 USDC × 691 seconds remaining. No USDC moves.</td>
+</tr>
+<tr>
+<td data-label="Time">20:51:07</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/a579a68ad40068940014523777c9e8f1a5a860bdd2f8a77665455517a0ddaf06">Bob picks No</a></td>
+<td data-label="What to inspect">80 USDC × 686 seconds remaining. No USDC moves.</td>
+</tr>
+<tr>
+<td data-label="Time">21:05:52</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/435494bd9e64f4496d31c1d51ddaa04997c2f601c226cb9d27b4a2165ef2e861">Resolve market #1</a></td>
+<td data-label="What to inspect">BTC is below the target. <strong>No</strong> wins. Blend transfers <strong>0.0032314 USDC</strong> to the vault.</td>
+</tr>
+<tr>
+<td data-label="Time">21:06:57</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/53f909a0506f3ca63cb24a51ec01426ec18bf741f56e0aac5f8d59eafd3d2b9d">Bob claims ticket #2</a></td>
+<td data-label="What to inspect">Bob compounds the full 0.0032314 USDC back into Blend.</td>
+</tr>
+<tr>
+<td data-label="Time">21:07:02</td>
+<td data-label="Stellar record"><a href="https://stellar.expert/explorer/testnet/tx/d4f8e45a252edca557cc1644b0f2e9dfc23984b94dae031659ff2fc7e19b505d">Alice claims ticket #1</a></td>
+<td data-label="What to inspect">Her payout is zero. No USDC leaves her balance.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare the <a href="https://horizon-testnet.stellar.org/transactions/435494bd9e64f4496d31c1d51ddaa04997c2f601c226cb9d27b4a2165ef2e861/operations">settlement transfers</a> and <a href="https://horizon-testnet.stellar.org/transactions/53f909a0506f3ca63cb24a51ec01426ec18bf741f56e0aac5f8d59eafd3d2b9d/operations">claim transfers</a> under <code>asset_balance_changes</code> with the <a href="/api/state">public snapshot</a>. To see the same round with <code>curl</code> and <code>jq</code>, run this read-only query.</p>
+<pre><code class="language-sh">curl -fsS https://hunch.today/api/state | jq '
+  .markets[] | select(.id == 1) |
+  {id, status, outcome, yesPowerUsdc, noPowerUsdc, yesWeight, noWeight, potUsdc}'
+</code></pre>
+<p><code>outcome: false</code> means No. Each USDC has 10 million base units, so Bob’s ticket weighs <code>80 × 10^7 × 686 = 548800000000</code>. That equals the entire <code>noWeight</code>. Bob therefore receives all 32,314 base units of the prize, or <strong>0.0032314 USDC</strong>.</p>
+<h2 id="four-soroban-contracts">Four Soroban contracts</h2>
+<p>The <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/Cargo.toml">Rust workspace</a> uses Soroban SDK 30.1.0. Three contracts manage shared state. Each passkey wallet has its own instance of the fourth contract. The <a href="https://stellar.expert/explorer/testnet/tx/c7c5dc467f1b64a7ad609ce8963ef41cf05fa71a8111f4ae3a0cefd00500f089">module registration</a> connects the vault to the resolver and exchange.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Contract source</th>
+<th>Responsibility</th>
+<th>Stellar Expert</th>
+<th style="text-align:right">Creation ledger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Contract source"><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs">Vault</a></td>
+<td data-label="Responsibility">Supplies USDC to Blend, accounts for principal, issues tickets and pays claims</td>
+<td data-label="Stellar Expert"><a href="https://stellar.expert/explorer/testnet/contract/CDV6YK2KG7Y7UW4I262KCV2V2SEAHGLS4M45ME6ZLQ4ECMFKPYFLXVUH"><code>CDV6…XVUH</code></a></td>
+<td data-label="Creation ledger" style="text-align:right"><a href="https://stellar.expert/explorer/testnet/tx/6ec933da67cb3ff6539f41d48da88769170dd357f38b46a349237ceb6bbb9a7b">6,528,015</a></td>
+</tr>
+<tr>
+<td data-label="Contract source"><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/lib.rs">Resolver</a></td>
+<td data-label="Responsibility">Reads Reflector prices and manages bonded event outcomes</td>
+<td data-label="Stellar Expert"><a href="https://stellar.expert/explorer/testnet/contract/CAYY4C7JAJRR2DSBAWLR4WD45QTLLNG2W3YMYVDHXTQB224RKYNFI3R6"><code>CAYY…I3R6</code></a></td>
+<td data-label="Creation ledger" style="text-align:right"><a href="https://stellar.expert/explorer/testnet/tx/39a913319078748ad19b8deb9eaf0fcc383474e97ab45de22dd9641e7a574eed">6,528,017</a></td>
+</tr>
+<tr>
+<td data-label="Contract source"><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-p2p/src/lib.rs">Exchange</a></td>
+<td data-label="Responsibility">Matches asks and escrowed bids against ticket ownership</td>
+<td data-label="Stellar Expert"><a href="https://stellar.expert/explorer/testnet/contract/CAZJVKCDCC4TIAFLW2ZC7DGECHDU6UNL4WLPKYVXEMWP4TXDOYXUKRFE"><code>CAZJ…KRFE</code></a></td>
+<td data-label="Creation ledger" style="text-align:right"><a href="https://stellar.expert/explorer/testnet/tx/50f60c25cbe7411ccbc892542cf3ff31b0a293b7597da9b76d2ce121472ddcc4">6,528,019</a></td>
+</tr>
+<tr>
+<td data-label="Contract source"><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-passkey/src/lib.rs">Passkey account</a></td>
+<td data-label="Responsibility">Verifies WebAuthn assertions in Soroban’s <code>__check_auth</code></td>
+<td data-label="Stellar Expert"><a href="https://stellar.expert/explorer/testnet/contract/CADEO2KAIZ5VUMHOWCTZW6CFTPISOVBOKS2GGZN5R33EHFDZPWJAZX4Y">Example wallet</a></td>
+<td data-label="Creation ledger" style="text-align:right"><a href="https://stellar.expert/explorer/testnet/tx/6766af1c7331e092d04c6b8861dab71c43237bb1fb97ab50c6f77674625961ca">6,528,178</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/kimbotai1337/hunch/blob/main/deployed-testnet.json">deployment manifest</a> lists the addresses and passkey Wasm hash. The vault uses the <a href="https://stellar.expert/explorer/testnet/contract/CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU">USDC Stellar Asset Contract</a> and <a href="https://stellar.expert/explorer/testnet/contract/CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF">Blend V2 pool</a>. The resolver reads the <a href="https://stellar.expert/explorer/testnet/contract/CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63">Reflector SEP-40 feed</a>.</p>
+<h2 id="how-the-vault-accounts-for-funds">How the vault accounts for funds</h2>
+<h3 id="one-supply-position-separate-balances">One supply position, separate balances</h3>
+<p><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L358"><code>deposit</code></a> requires user authorization. The vault transfers USDC from the user, <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L1086">authorizes the token transfer to Blend</a> and submits a supply request under its own address. The token transfer, Blend supply and updates to <code>principal</code> and <code>TotalPrincipal</code> share one Soroban invocation. If Blend rejects the supply, the transfer and accounting changes roll back.</p>
+<p><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L458"><code>place_pick</code></a> first releases allocations from resolved rounds. It rejects picks at or after cutoff and amounts above the remaining capacity. It then increases <code>allocated_power</code> and records the ticket’s side, owner, staker and weight. This step moves no tokens.</p>
+<pre><code class="language-text">available = principal − allocated_power
+weight    = power_amount × (cutoff_ts − ledger_timestamp)
+</code></pre>
+<p>Weight is fixed when the ledger accepts the pick. The <a href="/docs/prize-pool/#calculator">calculator</a> shows why two equal winning picks placed five minutes apart can receive different payouts.</p>
+<h3 id="how-much-can-a-round-pay">How much can a round pay?</h3>
+<p>The vault <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L1053">reads its Blend supply position</a> at the USDC reserve index. USDC uses seven decimal places and the reserve’s <code>b_rate</code> uses twelve. The <a href="https://stellar.expert/explorer/testnet/tx/e08d95fb1e6b3197abe7bb39b96d4398a271c280795a945dd22a7be1485e8e10">initial 2 USDC buffer</a> absorbs small rounding differences and is excluded from prizes.</p>
+<pre><code class="language-text">underlying = floor(supplied_b_tokens × b_rate / 10^12)
+surplus    = max(0, underlying − total_principal − dust_buffer)
+pot        = surplus if winning_weight &gt; 0, otherwise 0
+payout     = floor(pot × ticket_weight / winning_weight)  # active winners only
+</code></pre>
+<p><strong>Settlement order matters.</strong> All rounds share one supply position. <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L780"><code>settle_market</code></a> withdraws the available surplus for the next round that settles with winning weight. A round with no winners leaves the interest in Blend. A correct prediction can earn zero if another round just took the surplus.</p>
+<p>The vault records <code>market.pot_usdc</code> and increments <code>UnclaimedPots</code> by the amount withdrawn. The tokens now sit in the vault, outside the Blend balance the next round will read.</p>
+<p><a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L844"><code>claim_ticket</code></a> checks ownership, resolution and the claim flag. Inactive and losing tickets pay zero. A wallet claim transfers USDC directly. Compounding supplies it back to Blend and increases principal. Integer division can leave a small unclaimed remainder.</p>
+<h2 id="resolution-rules-and-authority">Resolution rules and authority</h2>
+<p>The <a href="https://github.com/kimbotai1337/hunch/blob/main/web/src/lib/market.js#L47">market board</a> derives <strong>Settling</strong> from a market that is still <code>Open</code> on-chain but has passed <code>cutoff_ts</code>. Picks close at the cutoff. Resolution becomes eligible at <code>expiry_ts</code>. Only a recorded outcome makes the market <strong>Resolved</strong>.</p>
+<p><strong>Price markets.</strong> <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/lib.rs#L194">Any creator</a> can authorize a round for an asset with a Reflector quote. The <a href="https://stellar.expert/explorer/testnet/tx/b9f0db1753cfc5b579bb2288967c12fbcf9954114ddb8c34bcd5a8a0567f97f6">SOL round</a> shows a user-created market. After expiry, anyone can call <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/lib.rs#L248"><code>resolve_price_market</code></a>. The resolver compares one 14-decimal price with the stored target, using <code>&gt;=</code> for “at least” and <code>&lt;</code> for “below”. The rounded question text never enters this comparison.</p>
+<ol>
+<li>Request <code>price(asset, expiry_ts)</code> from Reflector.</li>
+<li>If absent, accept <code>lastprice</code> when its timestamp is at least <code>expiry_ts − 900</code>. This permits a quote after expiry. A missing or older quote leaves the round pending.</li>
+<li>Call <code>vault.settle_market</code>, save the observed price and emit <code>PriceMarketResolved</code> with the target, result and pot.</li>
+</ol>
+<p><strong>Event markets.</strong> The <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/lib.rs#L311">admin creates a round</a> with a USDC bond and dispute window. After expiry, a proposer escrows the bond with a Yes or No answer. A challenger can match the bond before the window closes. Anyone can <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/lib.rs#L441">finalize an unchallenged answer</a>, refunding the proposer. A <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/lib.rs#L483">disputed answer</a> requires the arbiter to decide the outcome and award both bonds to the winning party.</p>
+<p><strong>Trust boundary.</strong> The vault <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L786">accepts settlement</a> from its configured resolver or the admin. The admin can <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L325">replace the modules</a> and settle directly. The <a href="https://github.com/kimbotai1337/hunch/blob/main/scripts/deploy-testnet.sh">deployment script</a> assigns the same account to the admin and arbiter roles.</p>
+<h2 id="why-tickets-can-trade-independently">Why tickets can trade independently</h2>
+<p>A <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L174">ticket</a> stores an <code>owner</code> who can claim the prize and an optional <code>staker</code> whose deposit backs the allocation. Initially they are the same person. On sale, the <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L728">vault changes the owner</a>, clears the staker and frees the allocation. The original ticket weight stays fixed. The <a href="https://github.com/kimbotai1337/hunch/blob/main/web/src/components/Tickets.jsx#L97">app</a> stops offering trades at expiry. The vault checks that the market is still <code>Open</code> when it transfers ownership.</p>
+<ul>
+<li><strong>Ask.</strong> A buyer pays the seller in wallet USDC. See the <a href="https://stellar.expert/explorer/testnet/tx/1b5a1cd80e76cc1dd65d56630a38d11545c486972fd6daedd3a7cc57410bd661">1 USDC listing</a> and <a href="https://stellar.expert/explorer/testnet/tx/f39ad7da655951f420e0ba1941f695a7ba4412f9e3c3242d759b1961a5a99939">purchase of ticket #6</a>. The buyer can lose the entire purchase price.</li>
+<li><strong>Bid.</strong> <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-p2p/src/lib.rs#L249"><code>place_bid</code></a> escrows USDC against a market, side and minimum weight. The bidder can cancel an unfilled bid even after settlement.</li>
+<li><strong>Withdrawal.</strong> <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/lib.rs#L573"><code>withdraw</code></a> releases resolved allocations first, preserving unclaimed prizes. If idle principal falls short, the vault processes whole open tickets until it frees enough. The <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-p2p/src/lib.rs#L390">exchange hook</a> pays the highest eligible standing bid, even below a listing price. It returns the buyer’s address so the vault can transfer ownership without a callback. Without a match, the vault closes the ticket and subtracts its power and weight from the round.</li>
+</ul>
+<h2 id="wallets-and-transaction-flow">Wallets and transaction flow</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Wallet</th>
+<th>Who authorizes the action</th>
+<th>Who submits and pays the network fee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Wallet">Passkey</td>
+<td data-label="Who authorizes the action">A WebAuthn credential controls a Soroban contract account</td>
+<td data-label="Who submits and pays the network fee">The Hunch relay signs the outer transaction</td>
+</tr>
+<tr>
+<td data-label="Wallet">Freighter</td>
+<td data-label="Who authorizes the action">The user reviews and signs the prepared transaction in Freighter</td>
+<td data-label="Who submits and pays the network fee">Hunch forwards the signed XDR. The user’s Stellar account pays</td>
+</tr>
+<tr>
+<td data-label="Wallet">Guest</td>
+<td data-label="Who authorizes the action">The relay holds the guest key and signs on behalf of the browser session</td>
+<td data-label="Who submits and pays the network fee">The relay submits a transaction sourced from the guest account</td>
+</tr>
+</tbody>
+</table></div>
+<p>For passkeys, the <a href="https://github.com/kimbotai1337/hunch/blob/main/server/src/stellar.mjs#L384">relay</a> simulates the invocation and finds the wallet’s authorization entry. It hashes the network ID, nonce, expiration ledger and invocation tree in the Soroban authorization preimage. The <a href="https://github.com/kimbotai1337/hunch/blob/main/web/src/lib/webauthn.js">browser</a> uses that hash as the WebAuthn challenge. <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-passkey/src/lib.rs#L100"><code>__check_auth</code></a> checks user presence, assertion type and challenge, then invokes Soroban’s native <code>secp256r1_verify</code>. The relay attaches the signed authorization entry to the operation before paying the fee.</p>
+<p>Follow one passkey account through a <a href="https://stellar.expert/explorer/testnet/tx/a25e1d597e868c15f55c90d0295ee1e76ed952da922b69cce13beb45d3a67cd1">60 USDC deposit</a>, <a href="https://stellar.expert/explorer/testnet/tx/e9c13059517eeb12a44b1eba53c8e799db8c94ba95eca7deb5aafccd6dcd22b5">pick on market #2</a> and <a href="https://stellar.expert/explorer/testnet/tx/95769142e93a76c0167d8d32289baef440d11723b3061e53e54d13256cea8487">60 USDC withdrawal</a>. The deposit and pick are <a href="https://github.com/kimbotai1337/hunch/blob/main/web/src/components/Markets.jsx#L515">separate transactions</a>. If picks close between them, the deposit remains available in the vault.</p>
+<h2 id="what-runs-off-chain">What runs off-chain</h2>
+<p>The hosted React client calls a <a href="https://github.com/kimbotai1337/hunch/blob/main/web/functions/api/%5B%5Bpath%5D%5D.js">Cloudflare Pages Function</a> backed by one <a href="https://github.com/kimbotai1337/hunch/blob/main/server/cloud/worker.mjs">Durable Object</a>. The relay serializes use of its Stellar account and stores guest keys, sessions, pending actions, receipts and chart history in <a href="https://github.com/kimbotai1337/hunch/blob/main/server/src/store.mjs">SQLite</a>. Soroban holds balances, ownership, bids and outcomes.</p>
+<ul>
+<li><strong>Reads.</strong> The <a href="https://github.com/kimbotai1337/hunch/blob/main/server/src/ledger.mjs">ledger reader</a> batches up to 128 persistent keys per request. Computed vault stats and price feeds use simulated reads. <a href="/api/state"><code>GET /api/state</code></a> returns a snapshot. <code>GET /api/stream</code> pushes updates over server-sent events. A confirmed write invalidates reads that began before it.</li>
+<li><strong>Settlement.</strong> The <a href="https://github.com/kimbotai1337/hunch/blob/main/server/src/live.mjs#L99">alarm handler</a> prioritizes expired price rounds after a 15-second delay, then replenishes missing 15-minute BTC and XLM markets. Each tick submits at most one operation. The resolver decides the outcome.</li>
+<li><strong>Prize counter.</strong> The <a href="https://github.com/kimbotai1337/hunch/blob/main/server/src/snapshot.mjs#L81">snapshot</a> converts Blend’s annual supply rate into an estimated per-second increment. The <a href="https://github.com/kimbotai1337/hunch/blob/main/web/src/components/MarketInfo.jsx#L44">counter</a> stops extrapolating offline or after 45 seconds. Only the vault’s recorded pot determines claims.</li>
+<li><strong>Recovery.</strong> If a submission response is lost, the <a href="https://github.com/kimbotai1337/hunch/blob/main/web/src/lib/api.js#L6">client</a> looks up the request ID at <code>GET /api/receipt/{id}</code> before asking the user to check their wallet. It never automatically resubmits a signed action.</li>
+</ul>
+<h2 id="build-from-source">Build from source</h2>
+<h3 id="contracts">Contracts</h3>
+<p>We reproduced all four <a href="https://github.com/kimbotai1337/hunch/tree/main/artifacts/">release artifacts</a> byte for byte with Rust 1.99.0, Stellar CLI 30.0.1 and the committed <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/Cargo.lock">Cargo lockfile</a>. Their <a href="#wasm-hashes">SHA-256 hashes</a> match the Wasm hashes in the creation records above. Run from the repository root with the Rust toolchain and Stellar CLI installed.</p>
+<pre><code class="language-sh">rustup target add wasm32v1-none
+(cd contracts &amp;&amp; stellar contract build --locked)
+shasum -a 256 -c artifacts/SHA256SUMS
+for file in artifacts/*.wasm; do
+  cmp &quot;$file&quot; &quot;contracts/target/wasm32v1-none/release/${file##*/}&quot; || exit 1
+done
+</code></pre>
+<p>Read the contract tests for <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/test.rs#L158">principal and payouts</a>, <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-vault/src/test.rs#L217">time weighting</a>, <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-resolver/src/test.rs#L97">oracle and dispute resolution</a>, <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-p2p/src/test.rs#L77">ticket sales</a> and <a href="https://github.com/kimbotai1337/hunch/blob/main/contracts/safebet-passkey/src/test.rs#L55">passkey assertions</a>.</p>
+<section id="wasm-hashes"><h4>Deployed Wasm · SHA-256</h4><dl><dt>safebet_p2p.wasm</dt><dd><code>f06c8ddc4edd6b8c1117531b35b9e2322ccaed43ef3860147e8d224d17dc9aa0</code></dd><dt>safebet_passkey.wasm</dt><dd><code>88b032f1033c6a1dd00d57fe6bdb3376ee10c1c25eec17a7c3b41eb946e07e74</code></dd><dt>safebet_resolver.wasm</dt><dd><code>da2bd79477d7b5a6ba9d6027d882b724a0496012d61cf559175a15d35b69b469</code></dd><dt>safebet_vault.wasm</dt><dd><code>8f2b2413028164f933e2c3f521ff101c1a5bc60e4dc756a3276fd0def0c11e63</code></dd></dl></section><h3 id="app-and-documentation">App and documentation</h3>
+<p>Use Node.js 22.13 or newer. Building the app and guides requires no wallet or relay key.</p>
+<pre><code class="language-sh">npm --prefix web ci
+npm run build
+npm --prefix web run preview
+</code></pre>
+<p>Open <code>http://localhost:4173/docs/</code> for the guides and interactive calculator. The market board needs the API.</p>
+<footer>Hunch · Predictions on Stellar · <a href="/docs/">User guides</a><br>Source links require repository access. The public market and ledger records are available without a wallet.</footer>
+</main>
+</div></body>
+</html>

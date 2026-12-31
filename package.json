@@ -2,7 +2,7 @@
   "name": "hunch",
   "version": "0.1.0",
   "private": true,
-  "description": "Hunch · Prediction markets on Stellar Testnet with USDC, Blend V2 and Reflector.",
+  "description": "Hunch · Predictions on Stellar. USDC deposits earn interest in Blend V2, and winning predictions share that interest.",
   "homepage": "https://hunch.today/",
   "scripts": {
     "build": "npm --prefix web run build",

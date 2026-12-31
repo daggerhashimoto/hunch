@@ -144,7 +144,7 @@ export function PrizePool({ panoramic = false }) {
               {when(Math.floor(state.updatedAt / 1000), now, true)}
             </Stat>
           </div>
-          <p>Stellar Testnet · Test USDC has no cash value.</p>
+          <p>Test USDC has no cash value.</p>
         </AnimatedModal>
       )}
     </>

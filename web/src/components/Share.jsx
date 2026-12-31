@@ -21,7 +21,7 @@ function draw(canvas, pick, info) {
   ctx.font = "540 42px Inter, sans-serif";
   ctx.letterSpacing = "-1px";
   ctx.textAlign = "right";
-  ctx.fillText("Stellar Testnet", 1012, 126);
+  ctx.fillText("Predictions on Stellar", 1012, 126);
   ctx.textAlign = "left";
   const isQuote = isPrice(pick);
   const heading = isQuote
@@ -74,7 +74,9 @@ export default function Share() {
   const { share: s, go, notify } = useApp();
   const ref = useRef(null);
   const title = s ? "I picked " + prediction(s, s.side) : "";
-  const info = s ? cash(s.amount) + (isPrice(s) ? " · " + when(s.expiryTs, 0, true) : "") : "";
+  const info = s
+    ? cash(s.amount).replace(" USDC", " test USDC") + (isPrice(s) ? " · " + when(s.expiryTs, 0, true) : "")
+    : "";
   useEffect(() => {
     if (!ref.current || !s) return;
     const canvas = ref.current;
@@ -91,7 +93,7 @@ export default function Share() {
     link.click();
   }
   async function copy() {
-    const text = `${title}\n${info}\nHunch · Stellar Testnet · https://${hunch.domain}/`;
+    const text = `${title}\n${info}\nHunch · Predictions on Stellar · https://${hunch.domain}/`;
     try {
       await navigator.clipboard.writeText(text);
       notify({ message: "Caption copied" });
@@ -106,7 +108,7 @@ export default function Share() {
         height="1080"
         ref={ref}
         role="img"
-        aria-label={title + " · " + info + " · Hunch on Stellar Testnet"}
+        aria-label={title + " · " + info + " · Hunch on Stellar"}
       />
       <div className="stack">
         <h2>

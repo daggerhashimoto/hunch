@@ -70,6 +70,7 @@ function layout(page, html) {
     <title>${title} · Hunch Docs</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="https://hunch.today${page.url}" />
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
     <meta property="og:title" content="${title} · Hunch Docs" />
     <meta property="og:description" content="${description}" />
     <meta property="og:image" content="https://hunch.today/hunch-social.png" />
@@ -100,7 +101,7 @@ function layout(page, html) {
     <div class="wrap layout">
       <nav class="chapters" aria-label="Documentation">
         ${navigation(page)}
-        <div class="network">${icon("stellar")} Stellar Testnet</div>
+        <div class="network">${icon("stellar")} Stellar</div>
       </nav>
       <main id="article">
         <article>
