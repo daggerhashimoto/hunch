@@ -126,6 +126,7 @@ export function Guide() {
       <button className="text" onClick={() => go("reserves")}>
         Verify reserves <ArrowUpRight />
       </button>
+      <External url="/docs/">Read the Hunch docs</External>
       <StatefulButton onClick={() => go(session ? "home" : "join")}>
         {session ? "Make a pick" : "Connect"}
       </StatefulButton>

@@ -1,0 +1,23 @@
+<h1>Results &amp; claims</h1>
+<p class="lead">When a round resolves, your assigned USDC becomes available again. If you still own a winning ticket, you can collect its share of the prize.</p>
+
+<h2 id="prices">Price markets</h2>
+<p>Reflector supplies the price used to settle a round. The resolver first requests the price at the scheduled settlement time. If it’s missing, the resolver can use the latest quote, provided it isn’t more than 15 minutes older than the scheduled time.</p>
+<p>Until a result is recorded, the market stays in <strong>Settling</strong>. The hosted app schedules price settlement automatically. After the deadline, you may also see <strong>Settle via Reflector</strong> in the round details. A missing price can delay the result.</p>
+<p>The winning condition is shown next to <strong>Yes if</strong> in the market details. A price exactly on the target counts as “at least.”</p>
+
+<h2 id="events">Event markets</h2>
+<p>Sports and culture questions use a different process. After the event deadline, a proposer posts a bond and reports an outcome. Someone can challenge it during the dispute window by posting a matching bond.</p>
+<p>An unchallenged proposal can be finalized after the window. If someone disputes it, an arbiter decides the outcome. The event’s resolver status appears in the round details.</p>
+
+<h2 id="claim">Claim a winning ticket</h2>
+<ol>
+  <li>Open <strong>My picks → Settled</strong> and select a ticket marked <strong>Won</strong>.</li>
+  <li>Leave <strong>Add winnings to vault</strong> checked to add the prize to your deposit, then select <strong>Claim to vault</strong>.</li>
+  <li>To receive the prize in your wallet instead, uncheck the box and select <strong>Claim to wallet</strong>.</li>
+</ol>
+<p>After a successful claim, the ticket shows <strong>Won · Claimed</strong>. A ticket can pay out only once. If you <a href="/docs/exchange/#sell">sold it</a>, the new owner has the prize rights.</p>
+
+<h2 id="missed">Missed or closed picks</h2>
+<p>A missed pick shows <strong>No prize</strong>. Select <strong>Acknowledge</strong> to mark it as seen. Your deposit is available again once the round resolves, even if you skip this step.</p>
+<p>A pick marked <strong>Closed</strong> is no longer active. For example, a <a href="/docs/vault/#withdraw">full withdrawal</a> can close a pick if there is no matching buyer.</p>

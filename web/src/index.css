@@ -159,6 +159,25 @@ small {
   gap: 7px;
   font-size: 14px;
 }
+.actions .docs-link {
+  color: var(--muted);
+  font-size: 14px;
+  gap: 4px;
+  margin-right: 6px;
+}
+.actions .docs-link:hover {
+  color: var(--mint);
+}
+@media (max-width: 759px) {
+  .actions:not(:has(.connect)) .docs-link,
+  .actions .docs-link svg {
+    display: none;
+  }
+  .actions .docs-link {
+    min-width: 44px;
+    margin-right: 0;
+  }
+}
 .icon {
   width: 44px;
   flex: none;

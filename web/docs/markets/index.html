@@ -1,0 +1,38 @@
+<h1>Markets</h1>
+<p class="lead">Every market asks a question with two possible outcomes. The closing time controls when you can pick. The settlement time determines when the result can be decided.</p>
+
+<h2 id="board">Read the board</h2>
+<p>Open <strong>Markets</strong> to see the shared prize pool and the latest asset prices. Select a coin to narrow the list, use <strong>Find a market</strong> to search, or select a category. Clear the filters to see every round in the current tab.</p>
+<dl class="states">
+  <dt>Open</dt>
+  <dd>New picks are allowed. Rounds with the nearest cutoff come first. The countdown turns amber in the last two minutes.</dd>
+  <dt>Settling</dt>
+  <dd>Picks are closed. <strong>Settles in</strong> counts down to the scheduled result. <strong>Awaiting settlement</strong> means that time has passed and the outcome is still pending.</dd>
+  <dt>Resolved</dt>
+  <dd>The result is final. Each row shows the winning side and the prize allocated to that round. Open it to check the condition and timing.</dd>
+</dl>
+
+<figure class="example timeline">
+  <figcaption>One-hour price market <span>Example · UTC</span></figcaption>
+  <div class="periods"><span>Open for 45 min</span><span>Settling</span></div>
+  <ol>
+    <li>Opens<strong>10:00</strong></li>
+    <li>Picks close<strong>10:45</strong></li>
+    <li>Price check<strong>11:00</strong></li>
+  </ol>
+</figure>
+
+<h2 id="prices">Target and current price</h2>
+<p>The target is fixed when someone creates the market. <strong>Now</strong> is the latest quote available to Hunch and can change. Tap the price or countdown on the pick screen to see the full target, quote timestamp and both deadlines in UTC.</p>
+<p>For “SOL at least $60,” a settlement price of $60 is a Yes. At $59.99 the result is No. For “SOL below $60,” exactly $60 is a No. The comparison uses the full target, even when the board rounds it for display.</p>
+
+<h2 id="split">What the percentage shows</h2>
+<p><strong>60% Yes</strong> means 60% of the USDC assigned to that market currently backs Yes. That figure measures allocation. It tells you neither the probability of winning nor your <a href="/docs/prize-pool/#weight">share of a prize</a>. A market with no allocations shows <strong>No picks</strong>.</p>
+
+<h2 id="create">Create a price market</h2>
+<ol>
+  <li>Select <strong>Markets → Create</strong> and choose an asset from the supported list.</li>
+  <li>Choose <strong>at least</strong> or <strong>below</strong>. Tap the target to edit the price in USD.</li>
+  <li>Choose 5 minutes, 15 minutes, 1 hour, 24 hours or 7 days. Review the question and select <strong>Create market</strong>.</li>
+</ol>
+<p>For a new price market created in the app, picks close three quarters of the way through its duration. The <a href="/docs/settlement/#prices">settlement price</a> is checked at the end of the round.</p>

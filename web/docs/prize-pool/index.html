@@ -1,0 +1,35 @@
+<h1>Prize pool</h1>
+<p class="lead">Interest from deposits builds one shared pool. When a round settles with winning tickets, the vault sets aside the available interest for those winners.</p>
+
+<h2 id="counter">Read the counter</h2>
+<p>Hunch supplies vault deposits to Blend. The rolling number estimates interest between balance updates using the current supply rate. Tap <strong>Prize pool</strong> to see the last reported amount, total deposits and update time.</p>
+<p>The counter can drop when a round takes the pool or a fresh balance arrives. If the data goes stale, the counter stops estimating. A round without winners leaves the interest for a later round.</p>
+
+<h2 id="weight">How your share works</h2>
+<p>Two correct picks of the same size can earn different amounts. Each ticket gets a weight when its pick is recorded. The weight stays fixed even as the clock counts down.</p>
+<div class="formula">
+  <p><strong>Weight</strong> = assigned USDC × seconds left before picks close</p>
+  <p><strong>Prize</strong> = round prize × your weight ÷ total winning weight</p>
+</div>
+<p>Only tickets on the winning side count toward the denominator. The contract rounds each payout down to seven decimal places.</p>
+
+<h2 id="calculator">Prize share calculator</h2>
+<p>Try a round with a 12 USDC prize and two winners. The other winner assigned 50 USDC with 5 minutes left. Move either slider to see how your share changes.</p>
+<div class="example calculator">
+  <div class="example-top"><span>Example round</span><button type="button" id="reset">Reset</button></div>
+  <div class="sliders">
+    <label for="amount">Your pick <output id="amount-value" for="amount">50 USDC</output></label>
+    <input type="range" min="5" max="250" step="5" value="50" id="amount" />
+    <label for="minutes">Time before cutoff <output id="minutes-value" for="minutes">10 min</output></label>
+    <input type="range" min="1" max="30" step="1" value="10" id="minutes" />
+  </div>
+  <div class="distribution" aria-hidden="true"><span></span></div>
+  <div class="breakdown" aria-live="polite">
+    <div>Your share <span id="percent">66.67%</span><strong id="your-prize">8 USDC</strong></div>
+    <div>Other winner<strong id="other-prize">4 USDC</strong></div>
+  </div>
+</div>
+<p>At the starting values your pick weighs 50 × 600 = 30,000. The other ticket weighs 50 × 300 = 15,000. You have two thirds of the winning weight, so your share is 8 of the 12 test USDC.</p>
+
+<h2 id="estimate">Why the estimate changes</h2>
+<p>The review screen uses the latest reported pool and the weight on your side at that moment. More people may pick your side, a ticket may close during a withdrawal, or another round may settle first. The final amount appears under <a href="/docs/settlement/#claim">My picks</a> once the round resolves.</p>

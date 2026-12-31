@@ -1,0 +1,30 @@
+<h1>Network &amp; contracts</h1>
+<p class="lead">Hunch runs on Stellar Testnet. These are the contracts the app uses to hold deposits, settle rounds and trade tickets. Select a name to view it on Stellar Expert.</p>
+
+<h2 id="hunch">Hunch contracts</h2>
+<p>The vault tracks deposits, picks and prizes. The resolver records outcomes. The ticket exchange handles listings, transfers and escrowed bids.</p>
+<div class="contracts">
+  <div data-contract="vault">Hunch vault</div>
+  <div data-contract="resolver">Market resolver</div>
+  <div data-contract="p2p">Ticket exchange</div>
+</div>
+
+<h2 id="services">Assets and price feeds</h2>
+<p>The vault supplies test USDC to Blend. Price markets read the USD price for their asset from Reflector. Check the full token address when comparing balances on Testnet.</p>
+<div class="contracts">
+  <div data-contract="usdc">Test USDC</div>
+  <div data-contract="blendPool">Blend V2 pool</div>
+  <div data-contract="reflector">Reflector price feed</div>
+</div>
+
+<h2 id="verify">Trace a result</h2>
+<ol>
+  <li>Find the round in <strong>Markets → Resolved</strong>. Note the market number, target and result.</li>
+  <li>For a recent action, follow <strong>View transaction</strong> on its confirmation or open the relevant entry under <strong>Leaderboard → Recent activity</strong>.</li>
+  <li>In Stellar Expert, compare the contract address and operation with the round. Use <strong>Account → View wallet</strong> to check your own history.</li>
+</ol>
+
+<h2 id="data">Read market data</h2>
+<p><a href="/api/state" target="_blank" rel="noopener noreferrer"><code>GET /api/state</code></a> returns the current public snapshot. The <code>network</code> field should read <code>testnet</code>. Compare <code>contracts</code> with the addresses above.</p>
+<p>Find a round by <code>markets[].id</code>. The cutoff and expiry fields, <code>cutoffTs</code> and <code>expiryTs</code>, use Unix seconds. The snapshot’s <code>updatedAt</code> uses milliseconds. A round can still say <code>Open</code> in the data after its cutoff. The app shows it under <strong>Settling</strong> until a result arrives.</p>
+<p>The app listens for server-sent events at <code>GET /api/stream</code>. An event with <code>type</code> equal to <code>state</code> carries a fresh snapshot in <code>state</code>.</p>

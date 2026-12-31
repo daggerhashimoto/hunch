@@ -1,9 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { docsInputs, docsLayout } from "./docs/layout.mjs";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), docsLayout],
+  build: { rollupOptions: { input: { index: "index.html", ...docsInputs } } },
   server: {
     proxy: {
       "/api": {

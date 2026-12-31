@@ -60,9 +60,9 @@ const assets = readdirSync(dist, { recursive: true, withFileTypes: true }).filte
 );
 for (const file of assets) {
   const disk = resolve(file.parentPath, file.name);
-  const path = file.name === "index.html" ? "/" : disk.slice(dist.length);
+  const path = disk.slice(dist.length).replace(/\/index\.html$/, "/");
   const response = await get(path);
-  if (path === "/") {
+  if (file.name === "index.html") {
     assert.match(response.headers.get("Content-Type"), /^text\/html/);
     assert.match(response.headers.get("Content-Security-Policy"), /connect-src 'self'/);
     assert.match(response.headers.get("Cache-Control"), /must-revalidate/);

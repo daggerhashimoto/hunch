@@ -12,6 +12,14 @@
 4. **Collect the result.** Reflector SEP-40 prices settle price markets. A bonded resolver settles events. Correct picks split the round’s prize. A wrong pick earns no prize.
 5. **Trade or withdraw.** A sale transfers the prize rights. Buyers spend wallet funds and can lose the purchase price. Withdrawing your full deposit can sell or close active picks. Withdrawals depend on contract and pool availability.
 
+## Hunch Docs
+
+Run `npm run web` and open `/docs/` on the local URL Vite prints. The guides, search and prize calculator work without a wallet or a running API. With the full app running, open [the local docs](http://localhost:4001/docs/).
+
+Edit an article in [web/docs](web/docs/). Each article uses an `h1`, a short `p.lead` introduction and an `id` for each `h2`. Add new pages to [chapters.js](web/docs/chapters.js) to include them in navigation and the build. Contract links use the addresses in [deployed-testnet.json](deployed-testnet.json).
+
+`npm run build` produces the app and documentation together in `web/dist`. Keep the shared assets and the `docs` directory together when deploying.
+
 ## Brand assets
 
 The [wordmark](web/public/hunch.svg) and [mark](web/public/mark.svg) use original vector outlines in [brand.js](web/src/lib/brand.js). Run `npm --prefix web run brand` with Playwright Chromium installed to regenerate the browser icons and social preview.

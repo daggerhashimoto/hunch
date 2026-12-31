@@ -256,6 +256,9 @@ export default function App() {
               <small>Testnet</small>
             </button>
             <div className="actions">
+              <a className="docs-link" href="/docs/" target="_blank" rel="noopener noreferrer">
+                Docs <ArrowUpRight size={15} />
+              </a>
               <button
                 aria-label="Search markets"
                 className="icon"

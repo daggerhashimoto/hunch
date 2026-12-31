@@ -1,0 +1,57 @@
+<h1>What is Hunch?</h1>
+<p class="lead">Hunch is a lossless prediction market on Stellar Testnet. Make a pick with test USDC. If you’re right, you share the interest. If you’re wrong, you keep your deposit.</p>
+
+<div class="daybreak" aria-hidden="true">
+  <canvas></canvas>
+  <img src="/hunch.svg" alt="" width="206" height="48" />
+</div>
+
+<h2 id="how-it-works">How it works</h2>
+<ol class="steps">
+  <li>
+    <i data-icon="vault"></i>
+    <div>
+      <h3>Deposit test USDC</h3>
+      <p>Your <a href="/docs/vault/">vault</a> supplies deposits to Blend, a lending pool. The interest earned across Hunch funds one shared prize pool.</p>
+    </div>
+  </li>
+  <li>
+    <i data-icon="markets"></i>
+    <div>
+      <h3>Pick a side</h3>
+      <p>Choose a market and assign some of your deposit before picks close. The USDC stays in your vault. Earlier picks carry more weight.</p>
+    </div>
+  </li>
+  <li>
+    <i data-icon="prize"></i>
+    <div>
+      <h3>Share the interest</h3>
+      <p>The next round that settles with winners gets the available interest. Each correct pick earns a share based on its weight. If nobody wins, the interest rolls over.</p>
+    </div>
+  </li>
+</ol>
+
+<h2 id="example">One pick, two outcomes</h2>
+<p>Suppose you deposit 50 test USDC and pick “ETH at least $2,000.” If you’re right, your ticket gets 25% of an 8 USDC round prize. Compare both results below.</p>
+<div class="example" id="outcome">
+  <div class="example-top">
+    <span>Example pick</span>
+    <div class="switch" role="group" aria-label="Example result">
+      <button type="button" aria-pressed="true" data-won="true">Right</button>
+      <button type="button" aria-pressed="false" data-won="false">Wrong</button>
+    </div>
+  </div>
+  <div class="amounts">
+    <div><span>Deposit</span><strong>50</strong></div>
+    <div><span>Prize</span><strong id="reward">+2</strong></div>
+    <div><span>After claiming</span><strong id="total">52 <small>USDC</small></strong></div>
+  </div>
+  <p role="status" id="example-result">At $2,010, your pick wins. You can claim 2 test USDC in addition to your deposit.</p>
+  <noscript><p>At $1,990, you miss. Your deposit stays at 50 test USDC.</p></noscript>
+</div>
+<p>To see how timing affects your payout, try the <a href="/docs/prize-pool/#calculator">prize share calculator</a>.</p>
+
+<h2 id="lossless">What “lossless” means</h2>
+<p>A wrong pick earns no prize. It doesn’t deduct the amount you assigned from your vault balance. Once the round resolves, you can use that amount again.</p>
+<p>Buying a ticket on the <a href="/docs/exchange/">ticket exchange</a> is different. You spend funds from your wallet for the right to a possible prize. You can lose the whole purchase price.</p>
+<p>Hunch runs on Stellar Testnet. Test tokens have no cash value. Access to deposits depends on the contracts and available liquidity in Blend.</p>
