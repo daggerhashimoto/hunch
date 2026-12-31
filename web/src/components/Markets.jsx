@@ -14,7 +14,7 @@ import {
   X,
 } from "./Icons";
 import { AnimatedModal, Flip, HoverEffect, Key, StatefulButton, Tabs } from "./Aceternity";
-import { Amount, Asset, Back, Choice, Empty, Stat, useApp } from "./Common";
+import { Amount, Asset, Back, Choice, Empty, Prediction, Stat, useApp } from "./Common";
 import { ClosedMarket, Deadline, Details, PickSummary, PrizePool } from "./MarketInfo";
 import {
   cash,
@@ -116,7 +116,7 @@ function MarketRow({ m }) {
       {finished ? (
         <>
           <span className="round-prize">{m.potUsdc ? "Prize " + cash(m.potUsdc) : "No prize"}</span>
-          <span className="round-outcome">
+          <span className="round-outcome" data-positive={m.outcome}>
             {m.status === "Resolved" ? (
               <>
                 <CheckCircle size={17} /> {sideText(m.outcome)}
@@ -352,12 +352,18 @@ export function Compose() {
             <Choice
               title="Choose side"
               value={side}
+              description={sideText(side) + " · " + direction(m, side) + " " + price(m.targetPriceUsd)}
               options={[true, false].map((s) => [
                 s,
-                sideText(s) + " · " + direction(m, s) + " " + price(m.targetPriceUsd),
+                <span>
+                  {sideText(s)} ·{" "}
+                  <span data-positive={m.isAbove === s}>
+                    {direction(m, s)} {price(m.targetPriceUsd)}
+                  </span>
+                </span>,
               ])}
               onChange={(side) => change({ side })}
-              accent
+              positive={m.isAbove === side}
             >
               <Flip text={direction(m, side)} />
             </Choice>
@@ -394,7 +400,7 @@ export function Compose() {
               [false, "No"],
             ]}
             onChange={(side) => change({ side })}
-            accent
+            positive={side}
           >
             <Flip text={sideText(side)} />
           </Choice>
@@ -540,14 +546,8 @@ export function Review() {
     <div className="center narrow">
       <Back>Edit pick</Back>
       <h1>
-        {isPrice(m) ? (
-          <>
-            {m.assetSymbol} <em>{direction(m, side)}</em> {price(m.targetPriceUsd)} at{" "}
-            {when(m.expiryTs, now, true)}
-          </>
-        ) : (
-          prediction(m, side)
-        )}
+        <Prediction market={m} side={side} />
+        {isPrice(m) && " at " + when(m.expiryTs, now, true)}
       </h1>
       <strong className="tag">{cash(amount)}</strong>
       <div className="ledger">
@@ -647,7 +647,7 @@ export function CreateMarket() {
             ]}
             value={isAbove}
             onChange={above}
-            accent
+            positive={isAbove}
           >
             <Flip text={dir} />
           </Choice>

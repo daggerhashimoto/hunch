@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ChevronRight, Plus, ShareIcon } from "./Icons";
-import { Amount, Asset, Back, Choice, Confirm, Empty, Stat, useApp } from "./Common";
+import { Amount, Asset, Back, Choice, Confirm, Empty, Prediction, Stat, useApp } from "./Common";
 import { Flip, HoverEffect, StatefulButton, Tabs } from "./Aceternity";
 import { bestBid, cash, isPrice, payout, prediction, sideText, valid, when } from "../lib/market";
 
@@ -63,7 +63,7 @@ export function Picks() {
               <>
                 <Asset market={item.m} />
                 <span className="rowname">
-                  {item.m ? prediction(item.m, item.side) : "Pick #" + item.id}
+                  {item.m ? <Prediction market={item.m} side={item.side} /> : "Pick #" + item.id}
                   <small>
                     {cash(item.powerUsdc)} · {ticketStatus(item, item.m, now)}
                   </small>
@@ -100,14 +100,16 @@ function Ticket({ t }) {
   );
   return (
     <motion.div className="stack" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-      <h2 className="desktop">{prediction(m, t.side)}</h2>
+      <h2 className="desktop"><Prediction market={m} side={t.side} /></h2>
       <p>
         #{t.id} · {cash(t.powerUsdc)} · {when(m.expiryTs, now)}
       </p>
       {m.status === "Resolved" ? (
         <>
           <h2 className={won ? "mint" : ""}>{won ? "+" + cash(payout(m, t)) : "No prize"}</h2>
-          <Stat label="Outcome">{sideText(m.outcome)}</Stat>
+          <Stat label="Outcome">
+            <span data-positive={m.outcome}>{sideText(m.outcome)}</span>
+          </Stat>
           {!t.claimed && t.active && (
             <>
               {won && (
@@ -205,7 +207,7 @@ function Ticket({ t }) {
               );
           }}
         >
-          <h3>{prediction(m, t.side)}</h3>
+          <h3><Prediction market={m} side={t.side} /></h3>
           {!canTrade ? (
             <p className="error">This pick closed.</p>
           ) : (
@@ -283,7 +285,7 @@ export function Exchange() {
               <>
                 <Asset market={l.m} />
                 <span className="rowname">
-                  {prediction(l.m, l.side)}
+                  <Prediction market={l.m} side={l.side} />
                   <small>
                     #{l.id} · {when(l.m.expiryTs, now)}
                     {!selling && l.buyer === session?.address && " · Yours"}
@@ -302,7 +304,9 @@ export function Exchange() {
               <h2 className="desktop">
                 {isPrice(selected.m) ? prediction(selected.m, true) + "?" : selected.m.question}
               </h2>
-              <Stat label="Side">{sideText(selected.side)}</Stat>
+              <Stat label="Side">
+                <span data-positive={selected.side}>{sideText(selected.side)}</span>
+              </Stat>
               {selling ? (
                 <>
                   <Stat label="Original pick">{cash(selected.powerUsdc)}</Stat>
@@ -358,7 +362,7 @@ export function Exchange() {
             })
           }
         >
-          <h3>{prediction(buy.m, buy.side)}</h3>
+          <h3><Prediction market={buy.m} side={buy.side} /></h3>
           <Stat label="Wallet">{cash(pf?.walletUsdc)}</Stat>
           <p>
             {accountError
@@ -386,7 +390,7 @@ export function Exchange() {
             )
           }
         >
-          <h3>{prediction(cancel.m, cancel.side)}</h3>
+          <h3><Prediction market={cancel.m} side={cancel.side} /></h3>
           <p>
             {canCancel
               ? "Your offer will be removed and the full amount returned to your wallet."
@@ -412,7 +416,7 @@ export function Bid() {
       <Amount value={offer} onChange={set} min={0.25} choices={[0.25, 0.5, 1, 2]} />
       <Choice
         title="Choose side"
-        accent
+        positive={side}
         value={side}
         onChange={choose}
         options={[
@@ -455,7 +459,7 @@ export function Bid() {
             )
           }
         >
-          <h3>{m ? prediction(m, side) : "Market closed"}</h3>
+          <h3>{m ? <Prediction market={m} side={side} /> : "Market closed"}</h3>
           <Stat label="Wallet">{cash(pf?.walletUsdc)}</Stat>
           {pf?.walletUsdc < +offer && <p>Not enough USDC in your wallet.</p>}
         </Confirm>

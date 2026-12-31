@@ -49,7 +49,7 @@ function draw(canvas, pick, info) {
     size -= 4;
   } while (size > 24);
   lines.forEach((line, i) => {
-    ctx.fillStyle = i === (isQuote ? 1 : 0) ? mint : paper;
+    ctx.fillStyle = i === (isQuote ? 1 : 0) ? getComputedStyle(canvas).color : paper;
     ctx.fillText(line, 65, 477 + size * (0.35 + (i - (lines.length - 1) / 2) * 1.04), 944);
   });
   ctx.fillStyle = paper;
@@ -104,6 +104,7 @@ export default function Share() {
   return (
     <div className="wide split">
       <canvas
+        data-positive={isPrice(s) ? s.isAbove === s.side : s.side}
         width="1080"
         height="1080"
         ref={ref}

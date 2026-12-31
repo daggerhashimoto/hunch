@@ -229,10 +229,10 @@ export function Flip({ text }) {
     </motion.span>
   );
 }
-export function Key({ children, label, accent = false, chevron = true, ...props }) {
+export function Key({ children, label, chevron = true, ...props }) {
   return (
     <motion.button
-      className={"key" + (accent ? " mint" : "")}
+      className="key"
       whileTap={{ scale: 0.96, y: 2 }}
       {...props}
     >

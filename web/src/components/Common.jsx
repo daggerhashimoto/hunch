@@ -2,7 +2,7 @@ import { createContext, useContext, useState } from "react";
 import { ArrowUpRight, ChevronLeft, Check, Asset } from "./Icons";
 export { Asset };
 import { AnimatedModal, Key, StatefulButton } from "./Aceternity";
-import { valid, validPrice, decimal, cash } from "../lib/market";
+import { valid, validPrice, decimal, cash, direction, isPrice, price, sideText } from "../lib/market";
 
 export const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
@@ -42,16 +42,28 @@ export function Empty({ children, action, label = "Browse markets" }) {
     </div>
   );
 }
-export function Choice({ title, value, options, onChange, children, accent = false }) {
+export function Prediction({ market, side }) {
+  return isPrice(market) ? (
+    <>
+      {market.assetSymbol} <span data-positive={market.isAbove === side}>{direction(market, side)}</span>{" "}
+      {price(market.targetPriceUsd)}
+    </>
+  ) : (
+    <>
+      <span data-positive={side}>{sideText(side)}</span> · {market.question}
+    </>
+  );
+}
+export function Choice({ title, value, options, onChange, children, positive, description }) {
   const [show, set] = useState(false);
   return (
     <>
       <Key
         label={title}
-        aria-description={options.find(([id]) => id === value)?.[1]}
+        aria-description={description ?? options.find(([id]) => id === value)?.[1]}
         aria-haspopup="dialog"
         aria-expanded={show}
-        accent={accent}
+        data-positive={positive}
         onClick={() => set(true)}
       >
         {children}
@@ -63,6 +75,7 @@ export function Choice({ title, value, options, onChange, children, accent = fal
               <button
                 key={String(id)}
                 className={quote ? "asset-choice" : undefined}
+                data-positive={positive == null ? undefined : id}
                 aria-label={quote ? label + " · " + quote : undefined}
                 aria-pressed={value === id}
                 onClick={() => {

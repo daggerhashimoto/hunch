@@ -453,9 +453,6 @@ main:has(.markets) {
   font-size: 18px;
   font-weight: 680;
 }
-.detail-status > strong {
-  color: var(--mint);
-}
 .round-times {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

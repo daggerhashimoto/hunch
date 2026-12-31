@@ -7,6 +7,7 @@
 :root {
   color-scheme: dark;
   --mint: #9efbb8;
+  --red: #ff7979;
   --muted: #b0b0b4;
   --rule: #29292a;
   --surface: #111112;
@@ -257,10 +258,16 @@ nav button[aria-current],
 .mint,
 em,
 .tabs button[aria-pressed="true"],
-.choices button[aria-pressed="true"],
+.choices button[aria-pressed="true"]:where(:not([data-positive])),
 .end {
   color: var(--mint);
   font-style: normal;
+}
+[data-positive="true"] {
+  color: var(--mint);
+}
+[data-positive="false"] {
+  color: var(--red);
 }
 h1,
 h2,
@@ -989,7 +996,7 @@ dialog::backdrop {
   }
 }
 @media (hover: hover) {
-  button:not(:disabled):hover,
+  button:not(:disabled):hover:where(:not([data-positive])),
   a:hover {
     color: var(--mint);
   }

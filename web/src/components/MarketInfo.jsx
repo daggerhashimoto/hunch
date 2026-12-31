@@ -252,7 +252,7 @@ export function Details({ m }) {
           {settled && <CheckCircle size={20} />} {marketStage(m, now)}
         </span>
         {m.status === "Open" && <Deadline m={m} />}
-        {settled && <strong>{sideText(m.outcome)}</strong>}
+        {settled && <strong data-positive={m.outcome}>{sideText(m.outcome)}</strong>}
       </div>
       {settled && <Stat label="Round prize">{cash(m.potUsdc)}</Stat>}
       <RoundTimes m={m} />
@@ -279,8 +279,8 @@ export function Details({ m }) {
       )}
       {hasPicks ? (
         <>
-          <Stat label={"Yes · " + m.yesPct + "%"}>{cash(m.yesPowerUsdc)}</Stat>
-          <Stat label={"No · " + m.noPct + "%"}>{cash(m.noPowerUsdc)}</Stat>
+          <Stat label={<span data-positive={true}>Yes · {m.yesPct}%</span>}>{cash(m.yesPowerUsdc)}</Stat>
+          <Stat label={<span data-positive={false}>No · {m.noPct}%</span>}>{cash(m.noPowerUsdc)}</Stat>
         </>
       ) : (
         <Stat label="Picks">None</Stat>
