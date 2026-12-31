@@ -101,16 +101,9 @@ main:has(.markets) {
   }
 }
 .pool-rise {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 0.5em;
-  font-size: 0.86em;
-  color: var(--mint);
-}
-.pool-rise svg {
   width: 1em;
   height: 1.2em;
+  color: var(--mint);
 }
 .pool-rise path {
   animation: pool-lift 1.5s ease-in-out infinite;

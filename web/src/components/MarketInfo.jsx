@@ -105,24 +105,22 @@ export function PrizePool({ panoramic = false }) {
       >
         {panoramic && <canvas ref={paintHorizon} aria-hidden="true" />}
         <span className="market-label">
-          {live && !panoramic ? "Est. prize pool" : "Prize pool"} <Info size={15} />
           {live && panoramic && (
-            <span className="pool-rise">
-              <svg
-                viewBox="0 0 16 18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m3 8 5-5 5 5" />
-                <path d="m3 14 5-5 5 5" />
-              </svg>
-              Live estimate
-            </span>
+            <svg
+              className="pool-rise"
+              viewBox="0 0 16 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m3 8 5-5 5 5" />
+              <path d="m3 14 5-5 5 5" />
+            </svg>
           )}
+          Prize pool <Info size={15} />
         </span>
         <span className="pool-value">
           <PrizeCounter pool={pool} rate={live ? rate : 0} updatedAt={state.updatedAt} />{" "}
