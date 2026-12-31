@@ -1001,8 +1001,7 @@ dialog::backdrop {
     color: var(--mint);
   }
   .cta:not(.secondary):not(:disabled):hover,
-  .connect:hover,
-  .light:hover {
+  :is(.connect, .light):not(:disabled):hover {
     background: #dcdcdc !important;
     color: black;
   }
