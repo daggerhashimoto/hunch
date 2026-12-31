@@ -1,0 +1,17 @@
+{
+  "name": "hunch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hunch · Prediction markets on Stellar Testnet with USDC, Blend V2 and Reflector.",
+  "homepage": "https://hunch.today/",
+  "scripts": {
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web run build && node server/src/index.mjs",
+    "server": "node server/src/index.mjs",
+    "web": "npm --prefix web run dev",
+    "verify:release": "node scripts/verify-release.mjs",
+    "verify:e2e": "node scripts/verify-e2e.mjs",
+    "verify:receipts": "node server/tests/verify-receipts.mjs",
+    "contracts:test": "cd contracts && cargo test"
+  }
+}

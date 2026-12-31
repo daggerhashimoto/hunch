@@ -1,0 +1,23 @@
+{
+  "name": "hunch-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#identity": {
+      "workerd": "./cloud/identity.mjs",
+      "default": "./src/identity.mjs"
+    }
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node tests/reads.mjs && node tests/relay.mjs",
+    "test:ledger": "node tests/ledger-live.mjs",
+    "dev": "node --watch src/index.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-base": "14.1.0",
+    "@stellar/stellar-sdk": "^14.0.0",
+    "express": "^5.1.0"
+  }
+}

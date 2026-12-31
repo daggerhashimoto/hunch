@@ -1,0 +1,30 @@
+{
+  "name": "hunch-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --host 127.0.0.1",
+    "brand": "node scripts/brand.mjs",
+    "build": "vite build",
+    "postbuild": "node scripts/asset-headers.mjs",
+    "preview": "vite preview --port 4173",
+    "test:live": "node tests/testnet.mjs",
+    "test:exchange": "node tests/testnet-exchange.mjs",
+    "test": "npm run build && node tests/flows.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@stellar/varial-sdk": "^7.0.0",
+    "motion": "^15.0.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@vitejs/plugin-react": "^4.4.1",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.1.4",
+    "vite": "^6.3.2"
+  }
+}

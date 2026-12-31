@@ -1,0 +1,14 @@
+{
+  "name": "Hunch · Stellar Testnet",
+  "short_name": "Hunch",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030303",
+  "theme_color": "#030303",
+  "icons": [
+    { "src": "/hunch-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/hunch-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/hunch-maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

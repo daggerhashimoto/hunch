@@ -1,0 +1,13 @@
+{
+  "name": "hunch-testnet-relayer",
+  "main": "cloud/worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "durable_objects": {
+    "bindings": [{ "name": "HUNCH", "class_name": "Hunch" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hunch"] }]
+}

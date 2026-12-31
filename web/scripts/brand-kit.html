@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hunch · Brand kit</title>
+<link rel="icon">
+<!-- INTER_LICENSE -->
+<style>
+@font-face{font-family:Inter;src:url("data:font/woff2;base64,INTER_FONT") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--mint:#9efbb8;--ink:#030303;--paper:#fbfbfb;--line:#333335;background:#121213;color:var(--paper);font:520 16px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.024em}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1410px;padding:0 clamp(18px,5vw,72px) 36px}
+header,nav,.tools,.formats,.versions,footer,footer div{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:30px 0}
+h1{margin:0;font-size:18px;line-height:1.2;font-weight:600;letter-spacing:-.035em}
+header img{width:116px}
+nav,.versions{flex-wrap:wrap;gap:2px 22px}
+nav{margin:18px 0}
+button,a{appearance:none;font:inherit;letter-spacing:inherit;border:none;background:none;color:#b5b5b7;text-decoration:none;min-height:44px;display:inline-flex;justify-content:center;align-items:center;cursor:pointer;padding:0}
+button:hover,button[aria-pressed=true]{color:var(--paper)}
+button[aria-pressed=true]{box-shadow:inset 0 -2px var(--mint)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+figure{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;margin:0;min-height:238px;height:clamp(264px,36vw,510px);background:var(--ink);overflow:hidden}
+figure img{width:61%;max-height:72%;object-fit:contain}
+figure .domain{width:80%}
+figure :is(.mark,.avatar,.icons){width:34%;max-height:64%}
+figure :is(.hunch-social,.banner){width:100%;max-height:100%;height:100%}
+.tools{justify-content:space-between;margin:22px 0 0}
+.formats{gap:10px}
+.formats a{border:1px solid #505051;border-radius:10px;font-size:15px;font-weight:640;color:var(--paper);padding:0 17px;gap:10px;min-height:46px}
+.formats a:last-child{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.formats a:hover{opacity:.85}
+.formats svg{flex-shrink:0}
+#note{color:#b5b5b7;margin:16px 0 36px;font-size:14px;font-variant-numeric:tabular-nums}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);gap:18px 34px;padding:23px 0 0}
+footer div{gap:10px;font-size:14px}
+footer i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff28}
+footer span{color:#bbb;font-size:13px;font-variant-numeric:tabular-nums}
+footer strong{margin-left:auto;font-size:15px;letter-spacing:-.035em}
+[hidden]{display:none!important}
+@media(max-width:825px){
+  nav,.versions{gap:2px 18px;font-size:15px}
+  .tools{flex-direction:column;align-items:start;margin-top:14px}
+  .formats{width:100%}.formats a{flex:1}
+  footer strong{margin:0}
+  figure img{width:78%}
+}
+@media(max-width:580px){
+  header{padding:22px 0}
+  header img{width:92px}
+  h1{font-size:16px}
+  nav{margin:10px 0;gap:0 15px}
+  figure{height:clamp(200px,52vw,260px);min-height:0}
+  figure .domain{width:90%}
+  .tools{gap:12px}
+  #note{margin:12px 0 30px}
+  footer{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px}
+  footer div{gap:6px;font-size:13px}footer span{font-size:12px}
+  footer i{width:16px;height:16px}
+}
+@media(max-width:365px){nav,.versions{font-size:14px;gap:0 13px}.formats a{font-size:14px;padding:0 8px}footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img alt="Hunch"><h1>Brand kit</h1></header>
+<main>
+<nav aria-label="Artwork"></nav>
+<figure><img id="art" alt="Hunch primary wordmark"></figure>
+<div class="tools">
+<div class="versions" role="group" aria-label="Version"></div>
+<div class="formats"></div>
+</div>
+<p aria-live="polite" id="note"></p>
+</main>
+<footer>
+<div><i style="background:var(--mint)"></i>Mint <span>#9EFBB8</span></div>
+<div><i style="background:var(--ink)"></i>Ink <span>#030303</span></div>
+<div><i style="background:var(--paper)"></i>Paper <span>#FBFBFB</span></div>
+<strong>Inter Variable</strong>
+</footer>
+<script>
+const images = /* GALLERY_ASSETS */ {};
+document.querySelector('link[rel=icon]').href = images["icons/favicon.svg"];
+document.querySelector("header img").src = images["hunch-primary.svg"];
+const artwork = [
+  ["Wordmark", "hunch", "Primary Ink Paper Mint", "2150 × 500", "Use the wordmark on dark backgrounds."],
+  ["Mark", "mark", "Mint Ink Paper", "1068 × 1200", "Use the single h when space is tight."],
+  ["Domain", "domain", "Primary Ink Paper Mint", "2505 × 375", "Use the full address on printed pieces and shared picks."],
+  ["Avatar", "avatar", "Mint Ink", "1024 × 1024", "The mark fits both square and circular profile photos."],
+  ["Banner", "banner", "Ink Mint", "1500 × 500", "The lettering sits clear of a profile photo in the lower left."],
+  ["Link preview", "hunch-social", "", "1200 × 630", "For links to the Stellar Testnet app."],
+  ["App icons", "icons", "Browser Apple Android Maskable", "", "Use the maskable icon when a launcher supplies its own shape."],
+];
+const icons = {Browser:["favicon","favicon-32",32],Apple:[null,"apple-touch-icon",180],Android:[null,"hunch-512",512],Maskable:[null,"hunch-maskable",512]};
+const art = document.querySelector("#art"), note = document.querySelector("#note"), versions = document.querySelector(".versions"), formats = document.querySelector(".formats");
+const arrow = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M3 16.5h14"/></svg>';
+function controls(group, names, choose) {
+  group.replaceChildren();
+  group.hidden = names.length < 2;
+  if (group.hidden) return choose(0);
+  names.forEach((name, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.innerText = name;
+    button.setAttribute("aria-pressed", String(i === 0));
+    button.onclick = () => {
+      for (const sibling of group.children) sibling.setAttribute("aria-pressed", String(sibling === button));
+      choose(i);
+    };
+    group.append(button);
+  });
+  choose(0);
+}
+function fileLink(stem, format) {
+  if (!stem) return;
+  const a = document.createElement("a");
+  const file = stem + "." + format;
+  a.download = file.split("/").pop();
+  a.href = images[file];
+  a.innerHTML = arrow + format.toUpperCase();
+  a.setAttribute("aria-label", "Download " + art.alt + " as " + format.toUpperCase());
+  formats.append(a);
+}
+controls(document.querySelector("nav"), artwork.map(a => a[0]), (index) => {
+  const [kind, base, colors, size, hint] = artwork[index];
+  const options = colors.split(" ");
+  controls(versions, options, (n) => {
+    const color = options[n];
+    const name = base + (color ? "-" + color.toLowerCase() : "");
+    let svg = colors ? name : null, png = name, dims = size;
+    if (base === "icons") {
+      const [vector, raster, side] = icons[color];
+      svg = vector && "icons/" + vector;
+      png = "icons/" + raster;
+      dims = side + " × " + side;
+    }
+    art.className = base;
+    art.alt = ["Hunch",color,kind].filter(Boolean).join(" ");
+    art.src = images[svg ? svg + ".svg" : png + ".png"];
+    art.parentElement.style.background = color === "Ink" && base !== "banner" ? "#fbfbfb" : "#030303";
+    const transparent = ["mark","domain","hunch"].includes(base);
+    const info = base === "hunch" && color === "Ink" ? "Use ink on paper or mint backgrounds." : hint;
+    note.innerText = dims + " px" + (transparent ? " · Transparent" : "") + " · " + info;
+    formats.replaceChildren();
+    fileLink(svg, "svg");
+    fileLink(png, "png");
+    if (base === "icons" && color === "Android") {
+      formats.firstChild.lastChild.textContent = "512 px";
+      fileLink("icons/hunch-192", "png");
+      formats.lastChild.lastChild.textContent = "192 px";
+      formats.firstChild.setAttribute("aria-label","Download 512 px Android PNG");
+      formats.lastChild.setAttribute("aria-label","Download 192 px Android PNG");
+    }
+  });
+});
+</script>
+</body>
+</html>

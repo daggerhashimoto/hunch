@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Rust / Soroban build artifacts (optimized .wasm copied to artifacts/)
+contracts/target/
+
+# Built frontend bundle
+web/dist/
+
+# Local server data, including the SQLite database and WAL files
+server/data/
+
+# Environment secrets
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Local mockups, source backups, Playwright captures and OS scratch
+.impeccable/
+output/
+.DS_Store
